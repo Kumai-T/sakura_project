@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AR.js NFT + GLB</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar-nft.js"></script>
+  <style>body, html { margin: 0; overflow: hidden; }</style>
+</head>
+
+<body>
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="antialias: true; alpha: true"
+    arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
+  >
+    <!-- NFT（画像認識ターゲット） -->
+    <a-nft
+      type="nft"
+      url="marker/marker"  <!-- フォルダ名/ベース名（拡張子なし） -->
+      smooth="true"
+      smoothCount="12"
+      smoothTolerance="0.01"
+      smoothThreshold="5"
+    >
+      <!-- GLBを直接指定（index.html と同じ階層） -->
+      <a-entity
+        gltf-model="sakuratree_base_20260306.glb"
+        position="0 0 0"
+        rotation="0 0 0"
+        scale="0.2 0.2 0.2"
+      ></a-entity>
+    </a-nft>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>
